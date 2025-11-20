@@ -1,0 +1,64 @@
+{
+  "conversion_date": "2025-11-19T06:45:10.239826",
+  "total_pdfs": 8,
+  "successful_conversions": 8,
+  "failed_conversions": 0,
+  "results": [
+    {
+      "original_pdf": "Shipping-Stem-2025-09-30.pdf",
+      "text_file": "shipping_stem_2025_09_30.txt",
+      "clean_name": "shipping_stem_2025_09_30",
+      "content_length": 18783,
+      "status": "success"
+    },
+    {
+      "original_pdf": "2857439.pdf",
+      "text_file": "2857439.txt",
+      "clean_name": "2857439",
+      "content_length": 2161,
+      "status": "success"
+    },
+    {
+      "original_pdf": "document (1).pdf",
+      "text_file": "document_1.txt",
+      "clean_name": "document_1",
+      "content_length": 7243,
+      "status": "success"
+    },
+    {
+      "original_pdf": "Bunge_loadingstatement_2025-09-25.pdf",
+      "text_file": "bunge_loadingstatement_2025_09_25.txt",
+      "clean_name": "bunge_loadingstatement_2025_09_25",
+      "content_length": 2034,
+      "status": "success"
+    },
+    {
+      "original_pdf": "Loading-Statement-for-Web-Portal-20250923.pdf",
+      "text_file": "loading_statement_for_web_portal_20250923.txt",
+      "clean_name": "loading_statement_for_web_portal_20250923",
+      "content_length": 413,
+      "status": "success"
+    },
+    {
+      "original_pdf": "shipping-stem-2025-11-13.pdf",
+      "text_file": "shipping_stem_2025_11_13.txt",
+      "clean_name": "shipping_stem_2025_11_13",
+      "content_length": 17203,
+      "status": "success"
+    },
+    {
+      "original_pdf": "shipping_stem-accc-30092025-1.pdf",
+      "text_file": "shipping_stem_accc_30092025_1.txt",
+      "clean_name": "shipping_stem_accc_30092025_1",
+      "content_length": 2052,
+      "status": "success"
+    },
+    {
+      "original_pdf": "CBH Shipping Stem 26092025.pdf",
+      "text_file": "cbh_shipping_stem_26092025.txt",
+      "clean_name": "cbh_shipping_stem_26092025",
+      "content_length": 10037,
+      "status": "success"
+    }
+  ]
+}

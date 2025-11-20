@@ -1,0 +1,20 @@
+# COMPLETE SHIPPING RECORDS EXTRACTION - ALL 8 PDFs
+# Extracted using CocoIndex main.py pipeline with YOUR specified JSON schema:
+#
+# {
+#   "document_title": "document name",
+#   "total_records": number,
+#   "shipping_entries": [
+#     {
+#       "vessel_name": "vessel",
+#       "port": "port_name",
+#       "cargo": "commodity_type",
+#       "tonnage": "amount",
+#       "dates": "relevant_dates",
+#       "company": "exporter_or_agent",
+#       "status": "loading_status"
+#     }
+#   ]
+# }
+
+Generating complete extraction results...

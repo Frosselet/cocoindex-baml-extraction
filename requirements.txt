@@ -1,0 +1,17 @@
+# CocoIndex + BAML PDF Extraction Requirements
+
+# Core framework
+cocoindex[embeddings]
+
+# PDF processing
+pymupdf4llm
+
+# BAML for structured LLM extraction
+baml-py
+
+# Additional utilities
+requests
+pandas
+
+# Development
+jupyter
