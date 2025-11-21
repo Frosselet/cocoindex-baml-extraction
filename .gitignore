@@ -44,6 +44,9 @@ Thumbs.db
 # Extraction results (too large)
 extraction_results_*.json
 
+# Environment variables with secrets
+.env
+
 # Temporary files
 *.tmp
 *.temp
