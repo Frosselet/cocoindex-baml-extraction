@@ -1,0 +1,234 @@
+{
+  "source_file": "inputs/document (1).pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/document (1)_sanitized.pdf",
+    "markdown_length": 7404,
+    "orientation": {
+      "orientation": "COLUMNS",
+      "confidence": 0.8,
+      "reasoning": "The document organization suggests a column-based format because each field label (like \"Name of ship\" or \"Date at which nomination was received\") is followed by two values, indicating data from two different entities. These field labels are consistent and repeated across pages, each time with new values, supporting a columnar layout. Additionally, the presence of multiple entity identifiers, such as 'Unique Slot Reference Number', on the same horizontal line further supports this pattern.",
+      "detected_patterns": [
+        "Field labels followed by two distinct values (possibly two entities' data)",
+        "Consistent repetition of field labels across pages with different values",
+        "Multiple entity identifiers (like reference numbers) on the same line"
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "document (1)",
+      "chunk_count": 3,
+      "embedding_count": 3,
+      "metadata": {
+        "flow_id": "document (1)",
+        "chunk_count": 3,
+        "embedding_count": 3,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [
+    {
+      "vessel_name": "DARYA DIYA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Wheat",
+      "tonnage": "30,000 tonnes",
+      "eta": "15-09-2025 02:53:00 PM",
+      "etd": "26-07-2025 11:00:00 AM",
+      "exporter": "Arrow Commodities Pty Ltd",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB2061036115"
+    },
+    {
+      "vessel_name": "MH ADAGIO",
+      "port_name": "Brisbane",
+      "commodity": "QBT Wheat",
+      "tonnage": "30,000 tonnes",
+      "eta": "21-07-2025 11:43:00 AM",
+      "etd": "26-07-2025 11:00:00 AM",
+      "exporter": "Arrow Commodities Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB3126604877"
+    },
+    {
+      "vessel_name": "MONOCEROS",
+      "port_name": "Brisbane",
+      "commodity": "QBT Sorghum",
+      "tonnage": "30,000 tonnes",
+      "eta": "21-07-2025 11:41:00 AM",
+      "etd": "31-07-2025 02:54:00 AM",
+      "exporter": "Robinson Grain",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB1148678055"
+    },
+    {
+      "vessel_name": "CETUS SEI",
+      "port_name": "Brisbane",
+      "commodity": "QBT Sorghum",
+      "tonnage": "30,000 tonnes",
+      "eta": "30-06-2025 02:59:00 PM",
+      "etd": "03-07-2025 03:20:00 PM",
+      "exporter": "Wilmar Trading Australia",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB5305788574"
+    },
+    {
+      "vessel_name": "TOMINI OROSHI",
+      "port_name": "Brisbane",
+      "commodity": "QBT Sorghum",
+      "tonnage": "30,000 tonnes",
+      "eta": "16-06-2025 11:57:00 AM",
+      "etd": "22-06-2025 04:30:00 AM",
+      "exporter": "Wilmar Trading Australia",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB0357578736"
+    },
+    {
+      "vessel_name": "UBC TAKORADI",
+      "port_name": "Brisbane",
+      "commodity": "QBT Sorghum",
+      "tonnage": "30,000 tonnes",
+      "eta": "01-06-2025 11:56:00 AM",
+      "etd": "07-06-2025 07:00:00 PM",
+      "exporter": "Wilmar Trading Australia",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB7412357677"
+    },
+    {
+      "vessel_name": "SOUTHGATE",
+      "port_name": "Brisbane",
+      "commodity": "QBT Sorghum",
+      "tonnage": "30,000 tonnes",
+      "eta": "05-05-2025 01:40:00 PM",
+      "etd": "13-05-2025 09:00:00 AM",
+      "exporter": "Wilmar Trading Australia",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "QB7157365064"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "10-11-2025 04:00:00 PM",
+      "etd": "20-11-2025 04:00:00 PM",
+      "exporter": "Louis Dreyfus Company Grains Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB5815500230"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "21-11-2025 04:01:00 PM",
+      "etd": "30-11-2025 04:01:00 PM",
+      "exporter": "Louis Dreyfus Company Grains Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB2771655637"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "01-12-2025 04:02:00 PM",
+      "etd": "15-12-2025 04:02:00 PM",
+      "exporter": "Louis Dreyfus Company Grains Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB1541470610"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "15-12-2025 04:02:00 PM",
+      "etd": "30-12-2025 04:03:00 PM",
+      "exporter": "ADM Trading Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB3582536041"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "01-01-2026 04:05:00 PM",
+      "etd": "15-01-2026 04:06:00 PM",
+      "exporter": "ADM Trading Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB1566785655"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "01-12-2025 04:04:00 PM",
+      "etd": "15-12-2025 04:05:00 PM",
+      "exporter": "ADM Trading Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB5345742564"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Brisbane",
+      "commodity": "QBT Chickpeas",
+      "tonnage": "30,000 tonnes",
+      "eta": "15-11-2025 04:04:00 PM",
+      "etd": "30-11-2025 04:04:00 PM",
+      "exporter": "ADM Trading Australia Pty Ltd",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "QB2687807116"
+    }
+  ],
+  "final_result": {},
+  "processing_status": "success",
+  "entries_extracted": 14
+}

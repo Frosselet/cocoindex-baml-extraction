@@ -1,0 +1,170 @@
+{
+  "source_file": "inputs/shipping_stem-accc-30092025-1.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/shipping_stem-accc-30092025-1_sanitized.pdf",
+    "markdown_length": 4121,
+    "orientation": {
+      "orientation": "ROWS",
+      "confidence": 1.0,
+      "reasoning": "Each line in the tables represents a complete record or entity with multiple attributes. The data is structured such that each horizontal line corresponds to a set of related data points (e.g., month, port, cargo details), which is a classic tabular structure organized in rows rather than columns.",
+      "detected_patterns": [
+        "Each row starts with a month identifier followed by related shipping details.",
+        "No instances of multiple entity identifiers on the same line.",
+        "Field labels at the top of each table were followed by data aligned in a row format.",
+        "Consistent repeated use of months and their respective data in rows rather than breaking across columns."
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "shipping_stem-accc-30092025-1",
+      "chunk_count": 13,
+      "embedding_count": 13,
+      "metadata": {
+        "flow_id": "shipping_stem-accc-30092025-1",
+        "chunk_count": 13,
+        "embedding_count": 13,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [
+    {
+      "vessel_name": "MV OCEAN EMERALD",
+      "port_name": "Geelong",
+      "commodity": "WHEAT",
+      "tonnage": "36,000.00",
+      "eta": "23/09/2025 3:00",
+      "etd": "01/10/2025",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24341"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Geelong",
+      "commodity": "WHEAT",
+      "tonnage": "30,000.00",
+      "eta": "15/10/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24415"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Geelong",
+      "commodity": "BARLEY",
+      "tonnage": "30,000.00",
+      "eta": "01/11/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24374"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Geelong",
+      "commodity": "BARLEY",
+      "tonnage": "30,000.00",
+      "eta": "15/11/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24234"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Geelong",
+      "commodity": "BARLEY",
+      "tonnage": "12,000.00",
+      "eta": "01/12/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24381"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Geelong",
+      "commodity": "FABA BEANS",
+      "tonnage": "30,000.00",
+      "eta": "15/12/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24381"
+    },
+    {
+      "vessel_name": "MV CANO",
+      "port_name": "Portland",
+      "commodity": "BARLEY",
+      "tonnage": "30,000.00",
+      "eta": "15/10/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24221"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Portland",
+      "commodity": "WHEAT",
+      "tonnage": "15,000.00",
+      "eta": "01/11/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": "24387"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Portland",
+      "commodity": "LENTILS",
+      "tonnage": "25,000.00",
+      "eta": "01/12/2025",
+      "etd": "",
+      "exporter": "RIORDAN GROUP PTY LTD",
+      "agent": "",
+      "status": "Scheduled",
+      "berth": "",
+      "reference": ""
+    }
+  ],
+  "final_result": {},
+  "processing_status": "success",
+  "entries_extracted": 9
+}

@@ -13,8 +13,6 @@
 import typing
 import typing_extensions
 
-import baml_py
-
 from . import stream_types, types
 from .runtime import DoNotUseDirectlyCallManager, BamlCallOptions
 
@@ -29,6 +27,12 @@ class LlmResponseParser:
     ) -> types.TableOrientation:
         result = self.__options.merge_options(baml_options).parse_response(function_name="DetectTableOrientation", llm_response=llm_response, mode="request")
         return typing.cast(types.TableOrientation, result)
+
+    def ExtractDynamicData(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> types.DynamicDocument:
+        result = self.__options.merge_options(baml_options).parse_response(function_name="ExtractDynamicData", llm_response=llm_response, mode="request")
+        return typing.cast(types.DynamicDocument, result)
 
     def ExtractShippingData(
         self, llm_response: str, baml_options: BamlCallOptions = {},
@@ -49,6 +53,12 @@ class LlmStreamParser:
     ) -> stream_types.TableOrientation:
         result = self.__options.merge_options(baml_options).parse_response(function_name="DetectTableOrientation", llm_response=llm_response, mode="stream")
         return typing.cast(stream_types.TableOrientation, result)
+
+    def ExtractDynamicData(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> stream_types.DynamicDocument:
+        result = self.__options.merge_options(baml_options).parse_response(function_name="ExtractDynamicData", llm_response=llm_response, mode="stream")
+        return typing.cast(stream_types.DynamicDocument, result)
 
     def ExtractShippingData(
         self, llm_response: str, baml_options: BamlCallOptions = {},

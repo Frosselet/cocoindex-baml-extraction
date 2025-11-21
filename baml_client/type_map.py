@@ -16,6 +16,12 @@ from . import stream_types
 
 type_map = {
 
+    "types.DynamicDataEntry": types.DynamicDataEntry,
+    "stream_types.DynamicDataEntry": stream_types.DynamicDataEntry,
+
+    "types.DynamicDocument": types.DynamicDocument,
+    "stream_types.DynamicDocument": stream_types.DynamicDocument,
+
     "types.ShippingStemDocument": types.ShippingStemDocument,
     "stream_types.ShippingStemDocument": stream_types.ShippingStemDocument,
 

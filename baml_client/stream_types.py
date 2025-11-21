@@ -23,8 +23,18 @@ class StreamState(BaseModel, typing.Generic[StreamStateValueT]):
     value: StreamStateValueT
     state: typing_extensions.Literal["Pending", "Incomplete", "Complete"]
 # #########################################################################
-# Generated classes (3)
+# Generated classes (5)
 # #########################################################################
+
+class DynamicDataEntry(BaseModel):
+    data_fields: typing.Dict[str, str]
+
+class DynamicDocument(BaseModel):
+    document_title: typing.Optional[str] = None
+    document_source: typing.Optional[str] = None
+    total_entries: typing.Optional[int] = None
+    column_specifications: typing.Optional[str] = None
+    data_entries: typing.List["DynamicDataEntry"]
 
 class ShippingStemDocument(BaseModel):
     document_title: typing.Optional[str] = None

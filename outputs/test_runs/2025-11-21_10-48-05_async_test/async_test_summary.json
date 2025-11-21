@@ -1,0 +1,30 @@
+{
+  "test_run_info": {
+    "timestamp": "2025-11-21T10:48:25.251354",
+    "test_directory": "outputs/test_runs/2025-11-21_10-48-05_async_test",
+    "test_type": "async_concurrent",
+    "total_pdfs": 1,
+    "total_processed": 1,
+    "total_processing_time": 19.381770290900022
+  },
+  "results_summary": {
+    "successful": 1,
+    "failed": 0,
+    "total_entries_extracted": 11,
+    "average_processing_time": 19.381503083044663,
+    "fastest_processing_time": 19.381503083044663,
+    "slowest_processing_time": 19.381503083044663
+  },
+  "individual_results": [
+    {
+      "pdf_name": "2857439.pdf",
+      "pdf_size_bytes": 59891,
+      "status": "success",
+      "entries_extracted": 11,
+      "processing_status": "success",
+      "processing_time": 19.381503083044663,
+      "json_file": "outputs/test_runs/2025-11-21_10-48-05_async_test/json_results/2857439_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_10-48-05_async_test/markdown_output/2857439.md"
+    }
+  ]
+}

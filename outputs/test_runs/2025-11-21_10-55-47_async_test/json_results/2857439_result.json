@@ -1,0 +1,38 @@
+{
+  "source_file": "inputs/2857439.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/2857439_sanitized.pdf",
+    "markdown_length": 2387,
+    "orientation": {
+      "orientation": "rows",
+      "confidence": 0.5,
+      "reasoning": "Fast fallback orientation due to timeout/error: BamlClientHttpError(client_name=OpenAI, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: ssk-proj*********************************************************************************************************************************************************h_UA. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"OpenAI\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: ssk-proj*********************************************************************************************************************************************************h_UA. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})",
+      "detected_patterns": [],
+      "llm_metadata": {
+        "llm_model_used": "fallback",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": "Fast fallback due to: BamlClientHttpError(client_name=OpenAI, message=Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: ssk-proj*********************************************************************************************************************************************************h_UA. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}}, status_code=401, detailed_message=LLM client \"OpenAI\" failed with status code: InvalidAuthentication (401)\nMessage: Request failed with status code: 401 Unauthorized. {\"error\":{\"message\":\"Incorrect API key provided: ssk-proj*********************************************************************************************************************************************************h_UA. You can find your API key at https://platform.openai.com/account/api-keys.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_api_key\"}})"
+      }
+    },
+    "embedding_context": {
+      "flow_id": "2857439",
+      "chunk_count": 1,
+      "embedding_count": 1,
+      "metadata": {
+        "flow_id": "2857439",
+        "chunk_count": 1,
+        "embedding_count": 1,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    }
+  },
+  "shipping_data": [],
+  "final_result": {},
+  "processing_status": "no_data_extracted",
+  "entries_extracted": 0
+}

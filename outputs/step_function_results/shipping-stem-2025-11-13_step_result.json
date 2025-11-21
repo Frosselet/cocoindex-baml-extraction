@@ -1,0 +1,30 @@
+{
+  "source_file": "/Volumes/WD Green/dev/git/cocoindex/inputs/shipping-stem-2025-11-13.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "/Volumes/WD Green/dev/git/cocoindex/inputs/shipping-stem-2025-11-13_sanitized.pdf",
+    "markdown_length": 40286,
+    "orientation": {
+      "orientation": "rows",
+      "confidence": 0.5,
+      "reasoning": "Failed to detect orientation, using fallback: BamlClientHttpError(client_name=OpenAI, message=Request failed with status code: 429 Too Many Requests. {\"error\":{\"message\":\"Rate limit reached for gpt-4o in organization org-24kIaV13DeUr0IC9xUAgmyj6 on tokens per min (TPM): Limit 30000, Used 26197, Requested 10456. Please try again in 13.306s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\"type\":\"tokens\",\"param\":null,\"code\":\"rate_limit_exceeded\"}}, status_code=429, detailed_message=LLM client \"OpenAI\" failed with status code: RateLimited (429)\nMessage: Request failed with status code: 429 Too Many Requests. {\"error\":{\"message\":\"Rate limit reached for gpt-4o in organization org-24kIaV13DeUr0IC9xUAgmyj6 on tokens per min (TPM): Limit 30000, Used 26197, Requested 10456. Please try again in 13.306s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\"type\":\"tokens\",\"param\":null,\"code\":\"rate_limit_exceeded\"}})",
+      "detected_patterns": []
+    },
+    "embedding_context": {
+      "flow_id": "usecase1_003",
+      "chunk_count": 124,
+      "embedding_count": 124,
+      "metadata": {
+        "flow_id": "usecase1_003",
+        "chunk_count": 124,
+        "embedding_count": 124,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    }
+  },
+  "shipping_data": [],
+  "final_result": {},
+  "processing_status": "no_data_extracted",
+  "entries_extracted": 0,
+  "flow_id": "usecase1_003"
+}

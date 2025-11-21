@@ -1,0 +1,8 @@
+{
+  "source_file": "/Volumes/WD Green/dev/git/cocoindex/inputs/Shipping-Stem-2025-09-30.pdf",
+  "processing_status": "error",
+  "error": "Failed to detect table orientation: Invalid orientation detection result",
+  "shipping_data": [],
+  "entries_extracted": 0,
+  "flow_id": "usecase1_002"
+}

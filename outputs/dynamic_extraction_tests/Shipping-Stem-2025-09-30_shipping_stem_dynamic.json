@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "schema_name": "shipping_stem",
+    "schema_description": "Extract shipping manifest and vessel scheduling data",
+    "document_title": "Shipping-Stem-2025-09-30",
+    "document_source": "GrainCorp Shipping Stem",
+    "total_entries": 11,
+    "column_specifications": "vessel_name, port_name, commodity, tonnage, eta, etd, exporter, agent, status, berth, reference",
+    "requested_columns": [
+      "vessel_name",
+      "port_name",
+      "commodity",
+      "tonnage",
+      "eta",
+      "etd",
+      "exporter",
+      "agent",
+      "status",
+      "berth",
+      "reference"
+    ],
+    "extraction_timestamp": null
+  },
+  "schema": {
+    "schema_name": "shipping_stem",
+    "description": "Extract shipping manifest and vessel scheduling data",
+    "columns": [
+      {
+        "name": "vessel_name",
+        "type": "string",
+        "description": "Name of the ship or vessel",
+        "required": true,
+        "examples": [
+          "MV OCEAN EMERALD",
+          "MV CANO"
+        ]
+      },
+      {
+        "name": "port_name",
+        "type": "string",
+        "description": "Port where operation occurs",
+        "required": true,
+        "examples": [
+          "Geelong",
+          "Portland"
+        ]
+      },
+      {
+        "name": "commodity",
+        "type": "string",
+        "description": "Type of cargo",
+        "required": true,
+        "examples": [
+          "WHEAT",
+          "BARLEY",
+          "CANOLA"
+        ]
+      },
+      {
+        "name": "tonnage",
+        "type": "number",
+        "description": "Weight/quantity of cargo",
+        "required": true,
+        "examples": [
+          "36,000.00",
+          "30,000"
+        ]
+      },
+      {
+        "name": "eta",
+        "type": "date",
+        "description": "Estimated Time of Arrival",
+        "required": true,
+        "examples": [
+          "23/09/2025",
+          "15/10/2025 3:00"
+        ]
+      },
+      {
+        "name": "etd",
+        "type": "date",
+        "description": "Estimated Time of Departure",
+        "required": true,
+        "examples": [
+          "1/10/2025",
+          "TBA"
+        ]
+      },
+      {
+        "name": "exporter",
+        "type": "string",
+        "description": "Company exporting the cargo",
+        "required": true,
+        "examples": [
+          "RIORDAN GROUP PTY LTD"
+        ]
+      },
+      {
+        "name": "agent",
+        "type": "string",
+        "description": "Shipping agent or representative",
+        "required": false,
+        "examples": []
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "description": "Current status",
+        "required": true,
+        "examples": [
+          "loading",
+          "completed",
+          "scheduled"
+        ]
+      },
+      {
+        "name": "berth",
+        "type": "string",
+        "description": "Berth number or location",
+        "required": false,
+        "examples": []
+      },
+      {
+        "name": "reference",
+        "type": "string",
+        "description": "Reference number or identifier",
+        "required": true,
+        "examples": [
+          "24341",
+          "24415"
+        ]
+      }
+    ],
+    "extraction_instructions": "Extract all shipping entries from vessel schedules, manifests, or stem documents."
+  },
+  "data": [
+    {
+      "vessel_name": "NEW HANDY",
+      "port_name": "Mackay",
+      "commodity": "Sorghum",
+      "tonnage": "41500",
+      "eta": "27/09/2025",
+      "etd": "2/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "COMMENCED",
+      "berth": "",
+      "reference": "55076"
+    },
+    {
+      "vessel_name": "BBC MERCURY",
+      "port_name": "Fisherman Islands",
+      "commodity": "Cottonseed",
+      "tonnage": "21500",
+      "eta": "25/09/2025",
+      "etd": "30/09/2025",
+      "exporter": "PENN",
+      "agent": "",
+      "status": "COMMENCED",
+      "berth": "",
+      "reference": "54922"
+    },
+    {
+      "vessel_name": "STAR ILLUSION",
+      "port_name": "Carrington",
+      "commodity": "Wheat",
+      "tonnage": "55000",
+      "eta": "22/09/2025",
+      "etd": "30/09/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "COMMENCED",
+      "berth": "",
+      "reference": "52355"
+    },
+    {
+      "vessel_name": "KEN BREEZE",
+      "port_name": "Carrington",
+      "commodity": "Wheat",
+      "tonnage": "32000",
+      "eta": "21/09/2025",
+      "etd": "5/10/2025",
+      "exporter": "CARG",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "52910"
+    },
+    {
+      "vessel_name": "BRAVE CRANE",
+      "port_name": "Fisherman Islands",
+      "commodity": "Wheat",
+      "tonnage": "28000",
+      "eta": "15/10/2025",
+      "etd": "20/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "56351"
+    },
+    {
+      "vessel_name": "SASEBO ECO",
+      "port_name": "Carrington",
+      "commodity": "Wheat",
+      "tonnage": "55000",
+      "eta": "27/09/2025",
+      "etd": "10/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "56410"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Carrington",
+      "commodity": "Wheat",
+      "tonnage": "28000",
+      "eta": "26/10/2025",
+      "etd": "",
+      "exporter": "CARG",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "57350"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Port Kembla",
+      "commodity": "Wheat",
+      "tonnage": "55000",
+      "eta": "20/10/2025",
+      "etd": "27/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "56323"
+    },
+    {
+      "vessel_name": "SE MARINA",
+      "port_name": "Geelong",
+      "commodity": "Barley",
+      "tonnage": "23000",
+      "eta": "3/10/2025",
+      "etd": "5/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "56259"
+    },
+    {
+      "vessel_name": "SEA GLORY",
+      "port_name": "Geelong",
+      "commodity": "Wheat",
+      "tonnage": "59000",
+      "eta": "20/10/2025",
+      "etd": "23/10/2025",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "57528"
+    },
+    {
+      "vessel_name": "TBA",
+      "port_name": "Gladstone",
+      "commodity": "Chickpeas",
+      "tonnage": "25000",
+      "eta": "",
+      "etd": "",
+      "exporter": "GCOP",
+      "agent": "",
+      "status": "Accepted",
+      "berth": "",
+      "reference": "56305"
+    }
+  ],
+  "summary": {
+    "total_records": 11,
+    "successful_extractions": 11,
+    "empty_records": 0
+  }
+}

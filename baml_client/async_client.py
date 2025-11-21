@@ -41,7 +41,6 @@ class BamlAsyncClient:
         client_registry: typing.Optional[baml_py.baml_py.ClientRegistry] = None,
         collector: typing.Optional[typing.Union[baml_py.baml_py.Collector, typing.List[baml_py.baml_py.Collector]]] = None,
         env: typing.Optional[typing.Dict[str, typing.Optional[str]]] = None,
-        tags: typing.Optional[typing.Dict[str, str]] = None,
         on_tick: typing.Optional[typing.Callable[[str, baml_py.baml_py.FunctionLog], None]] = None,
     ) -> "BamlAsyncClient":
         options: BamlCallOptions = {}
@@ -53,8 +52,6 @@ class BamlAsyncClient:
             options["collector"] = collector
         if env is not None:
             options["env"] = env
-        if tags is not None:
-            options["tags"] = tags
         if on_tick is not None:
             options["on_tick"] = on_tick
         return BamlAsyncClient(self.__options.merge_options(options))
@@ -94,6 +91,21 @@ class BamlAsyncClient:
                 "document_text": document_text,"filename": filename,
             })
             return typing.cast(types.TableOrientation, result.cast_to(types, types, stream_types, False, __runtime__))
+    async def ExtractDynamicData(self, document_text: str,column_specifications: str,document_title: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> types.DynamicDocument:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            # Use streaming internally when on_tick is provided
+            stream = self.stream.ExtractDynamicData(document_text=document_text,column_specifications=column_specifications,document_title=document_title,
+                baml_options=baml_options)
+            return await stream.get_final_response()
+        else:
+            # Original non-streaming code
+            result = await self.__options.merge_options(baml_options).call_function_async(function_name="ExtractDynamicData", args={
+                "document_text": document_text,"column_specifications": column_specifications,"document_title": document_title,
+            })
+            return typing.cast(types.DynamicDocument, result.cast_to(types, types, stream_types, False, __runtime__))
     async def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> types.ShippingStemDocument:
@@ -130,6 +142,18 @@ class BamlStreamClient:
           lambda x: typing.cast(types.TableOrientation, x.cast_to(types, types, stream_types, False, __runtime__)),
           ctx,
         )
+    def ExtractDynamicData(self, document_text: str,column_specifications: str,document_title: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlStream[stream_types.DynamicDocument, types.DynamicDocument]:
+        ctx, result = self.__options.merge_options(baml_options).create_async_stream(function_name="ExtractDynamicData", args={
+            "document_text": document_text,"column_specifications": column_specifications,"document_title": document_title,
+        })
+        return baml_py.BamlStream[stream_types.DynamicDocument, types.DynamicDocument](
+          result,
+          lambda x: typing.cast(stream_types.DynamicDocument, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.DynamicDocument, x.cast_to(types, types, stream_types, False, __runtime__)),
+          ctx,
+        )
     def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlStream[stream_types.ShippingStemDocument, types.ShippingStemDocument]:
@@ -157,6 +181,13 @@ class BamlHttpRequestClient:
             "document_text": document_text,"filename": filename,
         }, mode="request")
         return result
+    async def ExtractDynamicData(self, document_text: str,column_specifications: str,document_title: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        result = await self.__options.merge_options(baml_options).create_http_request_async(function_name="ExtractDynamicData", args={
+            "document_text": document_text,"column_specifications": column_specifications,"document_title": document_title,
+        }, mode="request")
+        return result
     async def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
@@ -177,6 +208,13 @@ class BamlHttpStreamRequestClient:
     ) -> baml_py.baml_py.HTTPRequest:
         result = await self.__options.merge_options(baml_options).create_http_request_async(function_name="DetectTableOrientation", args={
             "document_text": document_text,"filename": filename,
+        }, mode="stream")
+        return result
+    async def ExtractDynamicData(self, document_text: str,column_specifications: str,document_title: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        result = await self.__options.merge_options(baml_options).create_http_request_async(function_name="ExtractDynamicData", args={
+            "document_text": document_text,"column_specifications": column_specifications,"document_title": document_title,
         }, mode="stream")
         return result
     async def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,

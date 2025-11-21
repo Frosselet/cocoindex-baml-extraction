@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "schema_name": "shipping_stem",
+    "schema_description": "Extract shipping manifest and vessel scheduling data",
+    "document_title": "2857439",
+    "document_source": "Shipping Stem Report",
+    "total_entries": 11,
+    "column_specifications": "vessel_name (string), port_name (string), commodity (string), tonnage (number), eta (date), etd (date), exporter (string), agent (string), status (string), berth (string), reference (string)",
+    "requested_columns": [
+      "vessel_name",
+      "port_name",
+      "commodity",
+      "tonnage",
+      "eta",
+      "etd",
+      "exporter",
+      "agent",
+      "status",
+      "berth",
+      "reference"
+    ],
+    "extraction_timestamp": null
+  },
+  "schema": {
+    "schema_name": "shipping_stem",
+    "description": "Extract shipping manifest and vessel scheduling data",
+    "columns": [
+      {
+        "name": "vessel_name",
+        "type": "string",
+        "description": "Name of the ship or vessel",
+        "required": true,
+        "examples": [
+          "MV OCEAN EMERALD",
+          "MV CANO"
+        ]
+      },
+      {
+        "name": "port_name",
+        "type": "string",
+        "description": "Port where operation occurs",
+        "required": true,
+        "examples": [
+          "Geelong",
+          "Portland"
+        ]
+      },
+      {
+        "name": "commodity",
+        "type": "string",
+        "description": "Type of cargo",
+        "required": true,
+        "examples": [
+          "WHEAT",
+          "BARLEY",
+          "CANOLA"
+        ]
+      },
+      {
+        "name": "tonnage",
+        "type": "number",
+        "description": "Weight/quantity of cargo",
+        "required": true,
+        "examples": [
+          "36,000.00",
+          "30,000"
+        ]
+      },
+      {
+        "name": "eta",
+        "type": "date",
+        "description": "Estimated Time of Arrival",
+        "required": true,
+        "examples": [
+          "23/09/2025",
+          "15/10/2025 3:00"
+        ]
+      },
+      {
+        "name": "etd",
+        "type": "date",
+        "description": "Estimated Time of Departure",
+        "required": true,
+        "examples": [
+          "1/10/2025",
+          "TBA"
+        ]
+      },
+      {
+        "name": "exporter",
+        "type": "string",
+        "description": "Company exporting the cargo",
+        "required": true,
+        "examples": [
+          "RIORDAN GROUP PTY LTD"
+        ]
+      },
+      {
+        "name": "agent",
+        "type": "string",
+        "description": "Shipping agent or representative",
+        "required": false,
+        "examples": []
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "description": "Current status",
+        "required": true,
+        "examples": [
+          "loading",
+          "completed",
+          "scheduled"
+        ]
+      },
+      {
+        "name": "berth",
+        "type": "string",
+        "description": "Berth number or location",
+        "required": false,
+        "examples": []
+      },
+      {
+        "name": "reference",
+        "type": "string",
+        "description": "Reference number or identifier",
+        "required": true,
+        "examples": [
+          "24341",
+          "24415"
+        ]
+      }
+    ],
+    "extraction_instructions": "Extract all shipping entries from vessel schedules, manifests, or stem documents."
+  },
+  "data": [
+    {
+      "vessel_name": "ADAGIO",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "26914",
+      "eta": "06/08/2025",
+      "etd": "09/08/2025",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25084"
+    },
+    {
+      "vessel_name": "QC ISABELLA",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "20333",
+      "eta": "17/08/2025",
+      "etd": "19/08/2025",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25082"
+    },
+    {
+      "vessel_name": "BRIGHTEN TRADER",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "33000",
+      "eta": "20/08/2024",
+      "etd": "23/08/2025",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25085"
+    },
+    {
+      "vessel_name": "ARUNA NAZIK",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "55000",
+      "eta": "28/08/2025",
+      "etd": "31/08/2025",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25083"
+    },
+    {
+      "vessel_name": "GREAT FORTUNE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "54998",
+      "eta": "03/09/2025",
+      "etd": "11/09/2025",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25086"
+    },
+    {
+      "vessel_name": "ASL ROSE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "24000",
+      "eta": "12/09/2025",
+      "etd": "14/09/2025",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "completed",
+      "berth": "",
+      "reference": "NT25092"
+    },
+    {
+      "vessel_name": "MAGIC CELESTE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "30000",
+      "eta": "14/09/2025",
+      "etd": "18/09/2025",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "nominated",
+      "berth": "",
+      "reference": "NT25094"
+    },
+    {
+      "vessel_name": "ANNE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "50000",
+      "eta": "22/09/2025",
+      "etd": "26/09/2025",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "nominated",
+      "berth": "",
+      "reference": "NT25091"
+    },
+    {
+      "vessel_name": "OCEAN ACE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "50000",
+      "eta": "25/09/2025",
+      "etd": "29/09/2025",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "nominated",
+      "berth": "",
+      "reference": "NT25093"
+    },
+    {
+      "vessel_name": "OCEAN EMERALD",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "20000",
+      "eta": "01/10/2025",
+      "etd": "05/10/2025",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "nominated",
+      "berth": "",
+      "reference": "NT25103"
+    },
+    {
+      "vessel_name": "PAOLO TOPIC",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "24000",
+      "eta": "10/10/2025",
+      "etd": "14/10/2025",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "nominated",
+      "berth": "",
+      "reference": "NT25105"
+    }
+  ],
+  "summary": {
+    "total_records": 11,
+    "successful_extractions": 11,
+    "empty_records": 0
+  }
+}

@@ -41,8 +41,18 @@ def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
 # #########################################################################
 
 # #########################################################################
-# Generated classes (3)
+# Generated classes (5)
 # #########################################################################
+
+class DynamicDataEntry(BaseModel):
+    data_fields: typing.Dict[str, str]
+
+class DynamicDocument(BaseModel):
+    document_title: str
+    document_source: str
+    total_entries: int
+    column_specifications: str
+    data_entries: typing.List["DynamicDataEntry"]
 
 class ShippingStemDocument(BaseModel):
     document_title: str

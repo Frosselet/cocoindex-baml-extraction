@@ -1,0 +1,196 @@
+{
+  "source_file": "inputs/2857439.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/2857439_sanitized.pdf",
+    "markdown_length": 2387,
+    "orientation": {
+      "orientation": "ROWS",
+      "confidence": 1.0,
+      "reasoning": "The document's table displays each horizontal line as a complete record of shipping information. Each row starts with a 'Port' name, followed by data such as 'Ship Name,' 'Ref #,' and other related details. The rows list all the necessary information for each shipping record completely on one line. The header row clearly defines the columns, and each subsequent row corresponds to one shipping entry, showcasing a classic tabular format with entities represented in rows.",
+      "detected_patterns": [
+        "Each row starts with a unique entity identifier such as 'Port' and 'Ship Name.'",
+        "Horizontal lines follow a consistent pattern with a set number of columns: Port, Ship Name, Ref #, etc.",
+        "No multiple entity identifiers or reference numbers are listed on a single horizontal line.",
+        "Each row represents a complete entity with its data values corresponding to column headers."
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "2857439",
+      "chunk_count": 1,
+      "embedding_count": 1,
+      "metadata": {
+        "flow_id": "2857439",
+        "chunk_count": 1,
+        "embedding_count": 1,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [
+    {
+      "vessel_name": "ADAGIO",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "26,914 tonnes",
+      "eta": "06/08/2025 11:45 AM",
+      "etd": "09/08/2025 11:15 PM",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25084"
+    },
+    {
+      "vessel_name": "QC ISABELLA",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "20,333 tonnes",
+      "eta": "17/08/2025 7:59 AM",
+      "etd": "19/08/2025 11:55 AM",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25082"
+    },
+    {
+      "vessel_name": "BRIGHTEN TRADER",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "33,000 tonnes",
+      "eta": "20/08/2025 7:06 PM",
+      "etd": "23/08/2025 5:30 PM",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25085"
+    },
+    {
+      "vessel_name": "ARUNA NAZIK",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "55,000 tonnes",
+      "eta": "28/08/2025 12:59 PM",
+      "etd": "31/08/2025 11:12 AM",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25083"
+    },
+    {
+      "vessel_name": "GREAT FORTUNE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "54,998 tonnes",
+      "eta": "03/09/2025 7:26 AM",
+      "etd": "11/09/2025 5:00 AM",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25086"
+    },
+    {
+      "vessel_name": "ASL ROSE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "24,000 tonnes",
+      "eta": "12/09/2025 5:03 PM",
+      "etd": "14/09/2025 8:30 PM",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "Completed",
+      "berth": "",
+      "reference": "NT25092"
+    },
+    {
+      "vessel_name": "MAGIC CELESTE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "30,000 tonnes",
+      "eta": "14/09/2025 6:09 PM",
+      "etd": "18/09/2025 6:00 PM",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "Nominated",
+      "berth": "",
+      "reference": "NT25094"
+    },
+    {
+      "vessel_name": "ANNE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "50,000 tonnes",
+      "eta": "22/09/2025 10:28 AM",
+      "etd": "26/09/2025 6:00 PM",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "Nominated",
+      "berth": "",
+      "reference": "NT25091"
+    },
+    {
+      "vessel_name": "OCEAN ACE",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "50,000 tonnes",
+      "eta": "25/09/2025 10:04 AM",
+      "etd": "29/09/2025 6:00 PM",
+      "exporter": "CHS BROADBENT",
+      "agent": "",
+      "status": "Nominated",
+      "berth": "",
+      "reference": "NT25093"
+    },
+    {
+      "vessel_name": "OCEAN EMERALD",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "20,000 tonnes",
+      "eta": "01/10/2025 2:17 PM",
+      "etd": "05/10/2025 6:00 PM",
+      "exporter": "QUBE GRAINS",
+      "agent": "",
+      "status": "Nominated",
+      "berth": "",
+      "reference": "NT25103"
+    },
+    {
+      "vessel_name": "PAOLO TOPIC",
+      "port_name": "Newcastle",
+      "commodity": "Wheat",
+      "tonnage": "24,000 tonnes",
+      "eta": "10/10/2025 9:49 AM",
+      "etd": "14/10/2025 6:00 PM",
+      "exporter": "ARROW COMMODITIES",
+      "agent": "",
+      "status": "Nominated",
+      "berth": "",
+      "reference": "NT25105"
+    }
+  ],
+  "final_result": {},
+  "processing_status": "success",
+  "entries_extracted": 11
+}

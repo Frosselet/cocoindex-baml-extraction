@@ -1,0 +1,51 @@
+{
+  "source_file": "inputs/Loading-Statement-for-Web-Portal-20250923.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/Loading-Statement-for-Web-Portal-20250923_sanitized.pdf",
+    "markdown_length": 1011,
+    "orientation": {
+      "orientation": "ROWS",
+      "confidence": 1.0,
+      "reasoning": "The table exhibits a classical row-based tabular structure where each horizontal line is meant to represent a complete entity or record across multiple fields. The table headers are arranged horizontally, and it is implied that each subsequent row under these headers would contain corresponding data points for different entities, even though actual data entries are missing in this particular snippet.",
+      "detected_patterns": [
+        "Horizontal arrangement of column headers indicates a traditional row-based format.",
+        "Clear separation of fields like 'Reference', 'Vessel', 'Port', and others as distinct headers for different attributes of an entity.",
+        "Absence of any indication that multiple entities would share the same line horizontally (which would suggest columns)."
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "Loading-Statement-for-Web-Portal-20250923",
+      "chunk_count": 1,
+      "embedding_count": 1,
+      "metadata": {
+        "flow_id": "Loading-Statement-for-Web-Portal-20250923",
+        "chunk_count": 1,
+        "embedding_count": 1,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [],
+  "final_result": {},
+  "processing_status": "no_data_extracted",
+  "entries_extracted": 0
+}

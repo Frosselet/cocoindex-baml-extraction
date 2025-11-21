@@ -26,7 +26,7 @@ requires-python = ">=3.9"
 dependencies = [
     "cocoindex",
     "pymupdf4llm",
-    "baml-py",
+    "baml-py==0.206.1",
     "PyPDF2",
     "pathlib",
 ]

@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "schema_name": "simple_shipping",
+    "schema_description": "Extract basic shipping information with custom columns",
+    "document_title": "Shipping-Stem-2025-09-30",
+    "document_source": "GrainCorp Operations Ltd",
+    "total_entries": 18,
+    "column_specifications": "vessel (string), port (string), cargo (string), quantity (number), arrival_date (date), shipper (string)",
+    "requested_columns": [
+      "vessel",
+      "port",
+      "cargo",
+      "quantity",
+      "arrival_date",
+      "shipper"
+    ],
+    "extraction_timestamp": null
+  },
+  "schema": {
+    "schema_name": "simple_shipping",
+    "description": "Extract basic shipping information with custom columns",
+    "columns": [
+      {
+        "name": "vessel",
+        "type": "string",
+        "description": "Ship or vessel name",
+        "required": true,
+        "examples": []
+      },
+      {
+        "name": "port",
+        "type": "string",
+        "description": "Port of operation",
+        "required": true,
+        "examples": []
+      },
+      {
+        "name": "cargo",
+        "type": "string",
+        "description": "Type of cargo or commodity",
+        "required": true,
+        "examples": []
+      },
+      {
+        "name": "quantity",
+        "type": "number",
+        "description": "Cargo quantity or tonnage",
+        "required": true,
+        "examples": []
+      },
+      {
+        "name": "arrival_date",
+        "type": "date",
+        "description": "Expected arrival date",
+        "required": true,
+        "examples": []
+      },
+      {
+        "name": "shipper",
+        "type": "string",
+        "description": "Shipping company or exporter",
+        "required": true,
+        "examples": []
+      }
+    ],
+    "extraction_instructions": "Focus on essential shipping data only. Skip administrative fields."
+  },
+  "data": [
+    {
+      "vessel": "NEW HANDY",
+      "port": "Mackay",
+      "cargo": "Sorghum",
+      "quantity": "41500",
+      "arrival_date": "27/09/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "BBC MERCURY",
+      "port": "Fisherman Islands",
+      "cargo": "Cottonseed",
+      "quantity": "21500",
+      "arrival_date": "25/09/2025",
+      "shipper": "PENN"
+    },
+    {
+      "vessel": "STAR ILLUSION",
+      "port": "Carrington",
+      "cargo": "Wheat",
+      "quantity": "55000",
+      "arrival_date": "22/09/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "KEN BREEZE",
+      "port": "Carrington",
+      "cargo": "Wheat",
+      "quantity": "32000",
+      "arrival_date": "21/09/2025",
+      "shipper": "CARG"
+    },
+    {
+      "vessel": "BRAVE CRANE",
+      "port": "Fisherman Islands",
+      "cargo": "Wheat",
+      "quantity": "28000",
+      "arrival_date": "15/10/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "SASEBO ECO",
+      "port": "Carrington",
+      "cargo": "Wheat",
+      "quantity": "55000",
+      "arrival_date": "27/09/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "",
+      "port": "Carrington",
+      "cargo": "Wheat",
+      "quantity": "28000",
+      "arrival_date": "26/10/2025",
+      "shipper": "CARG"
+    },
+    {
+      "vessel": "",
+      "port": "Mackay",
+      "cargo": "Chickpeas",
+      "quantity": "10000",
+      "arrival_date": "",
+      "shipper": "LDCO"
+    },
+    {
+      "vessel": "",
+      "port": "Mackay",
+      "cargo": "Chickpeas",
+      "quantity": "30000",
+      "arrival_date": "31/10/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "",
+      "port": "Gladstone",
+      "cargo": "Chickpeas",
+      "quantity": "25000",
+      "arrival_date": "",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "PAN FORTUNE",
+      "port": "Fisherman Islands",
+      "cargo": "Cement",
+      "quantity": "",
+      "arrival_date": "20/10/2025",
+      "shipper": "SCC"
+    },
+    {
+      "vessel": "GLORIOUS PEONY",
+      "port": "Fisherman Islands",
+      "cargo": "Woodchip",
+      "quantity": "40000",
+      "arrival_date": "14/10/2025",
+      "shipper": "SCC"
+    },
+    {
+      "vessel": "AC SESODA",
+      "port": "Port Kembla",
+      "cargo": "Cement",
+      "quantity": "",
+      "arrival_date": "1/10/2025",
+      "shipper": "NSWC"
+    },
+    {
+      "vessel": "SIERRA GUARDIAN",
+      "port": "Geelong",
+      "cargo": "Woodchip",
+      "quantity": "43000",
+      "arrival_date": "5/10/2025",
+      "shipper": "SPEM"
+    },
+    {
+      "vessel": "CONCORDIA",
+      "port": "Geelong",
+      "cargo": "Woodchip",
+      "quantity": "21000",
+      "arrival_date": "21/10/2025",
+      "shipper": "SPEM"
+    },
+    {
+      "vessel": "SE MARINA",
+      "port": "Geelong",
+      "cargo": "Barley",
+      "quantity": "23000",
+      "arrival_date": "3/10/2025",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "",
+      "port": "Portland",
+      "cargo": "Wheat",
+      "quantity": "21000",
+      "arrival_date": "",
+      "shipper": "GCOP"
+    },
+    {
+      "vessel": "",
+      "port": "Portland",
+      "cargo": "Wheat",
+      "quantity": "7000",
+      "arrival_date": "",
+      "shipper": "GCOP"
+    }
+  ],
+  "summary": {
+    "total_records": 18,
+    "successful_extractions": 18,
+    "empty_records": 0
+  }
+}

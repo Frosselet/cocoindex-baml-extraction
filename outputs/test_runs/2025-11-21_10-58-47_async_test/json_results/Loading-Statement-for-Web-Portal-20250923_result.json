@@ -1,0 +1,49 @@
+{
+  "source_file": "inputs/Loading-Statement-for-Web-Portal-20250923.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/Loading-Statement-for-Web-Portal-20250923_sanitized.pdf",
+    "markdown_length": 1011,
+    "orientation": {
+      "orientation": "ROWS",
+      "confidence": 1.0,
+      "reasoning": "The table structure clearly lists field labels once at the top, implying that each subsequent horizontal line would represent a complete entity or record. Each label like 'Reference', 'Vessel', 'Nomination Received', etc., corresponds to different columns for a single record. This is consistent with a ROW-oriented layout. Additionally, there's no suggestion of multiple entities side-by-side per line, which would imply a COLUMN orientation.",
+      "detected_patterns": [
+        "Reference, Vessel, Nomination Received, Time Nomination Received, Nomination Accepted, Time Nomination Accepted, Port, Earliest Est. Arrival, Latest Est. Arrival, Est. Loading Commence, Est. Departure, Exporter, Tonnes, Commodity, Loading Status, Date Completed, Time Completed"
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "Loading-Statement-for-Web-Portal-20250923",
+      "chunk_count": 1,
+      "embedding_count": 1,
+      "metadata": {
+        "flow_id": "Loading-Statement-for-Web-Portal-20250923",
+        "chunk_count": 1,
+        "embedding_count": 1,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [],
+  "final_result": {},
+  "processing_status": "no_data_extracted",
+  "entries_extracted": 0
+}

@@ -1,0 +1,145 @@
+{
+  "source_file": "inputs/Bunge_loadingstatement_2025-09-25.pdf",
+  "processing_metadata": {
+    "sanitized_pdf": "inputs/Bunge_loadingstatement_2025-09-25_sanitized.pdf",
+    "markdown_length": 2076,
+    "orientation": {
+      "orientation": "ROWS",
+      "confidence": 1.0,
+      "reasoning": "The tabular data is structured such that each horizontal line after the headers represents a complete record related to a specific shipping activity. Each line begins with a UNIQUE SLOT REFERENCE NUMBER and other data points such as ship name, dates, times, and other details follow consecutively. This layout fits the definition of a traditional row-based table where all information pertaining to a single record is contained in a single line.",
+      "detected_patterns": [
+        "Each line starts with a unique identifier (e.g., BG20250025, BG20250026)",
+        "Complete records are represented line by line with consistent number of data fields per line",
+        "No evidence of multiple entity identifiers on the same line",
+        "Date and time fields are repeated in a consistent pattern for each record",
+        "Data fields appear to correspond to the headers provided at the beginning of the section, following the row format"
+      ],
+      "llm_metadata": {
+        "llm_model_used": "gpt-4o",
+        "targeted_llm_model": "gpt-4o",
+        "fallback_llm_models": [
+          "gpt-4o-mini",
+          "gpt-3.5-turbo"
+        ],
+        "fallback_reason": null
+      }
+    },
+    "embedding_context": {
+      "flow_id": "Bunge_loadingstatement_2025-09-25",
+      "chunk_count": 7,
+      "embedding_count": 7,
+      "metadata": {
+        "flow_id": "Bunge_loadingstatement_2025-09-25",
+        "chunk_count": 7,
+        "embedding_count": 7,
+        "processing_status": "simple_chunking",
+        "note": "Using simple chunking strategy instead of full CocoIndex embeddings"
+      }
+    },
+    "extraction_llm_metadata": {
+      "llm_model_used": "gpt-4o",
+      "targeted_llm_model": "gpt-4o",
+      "fallback_llm_models": [
+        "gpt-4o-mini",
+        "gpt-3.5-turbo"
+      ],
+      "fallback_reason": null
+    }
+  },
+  "shipping_data": [
+    {
+      "vessel_name": "AFRICAN DOVE",
+      "port_name": "BUNBURY",
+      "commodity": "WHEAT",
+      "tonnage": "33020 tonnes",
+      "eta": "01/07/2025 9:00:00 AM",
+      "etd": "17/07/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "COMPLETED",
+      "berth": "",
+      "reference": "BG20250025"
+    },
+    {
+      "vessel_name": "THE ETERNAL",
+      "port_name": "BUNBURY",
+      "commodity": "BARLEY",
+      "tonnage": "62666 tonnes",
+      "eta": "10/07/2025 9:00:00 AM",
+      "etd": "25/07/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "COMPLETED",
+      "berth": "",
+      "reference": "BG20250026"
+    },
+    {
+      "vessel_name": "OCEAN BEAUTY",
+      "port_name": "BUNBURY",
+      "commodity": "CANOLA",
+      "tonnage": "29700 tonnes",
+      "eta": "25/07/2025 9:00:00 AM",
+      "etd": "03/08/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "COMPLETED",
+      "berth": "",
+      "reference": "BG20250027"
+    },
+    {
+      "vessel_name": "FELICIA K",
+      "port_name": "BUNBURY",
+      "commodity": "CANOLA",
+      "tonnage": "26250 tonnes",
+      "eta": "25/08/2025 9:00:00 AM",
+      "etd": "30/08/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "COMPLETED",
+      "berth": "",
+      "reference": "BG20250028"
+    },
+    {
+      "vessel_name": "STR VIGOR",
+      "port_name": "BUNBURY",
+      "commodity": "MALT",
+      "tonnage": "12500 tonnes",
+      "eta": "01/10/2025 9:00:00 AM",
+      "etd": "12/10/2025 7:00:00 PM",
+      "exporter": "BOORTMALT",
+      "agent": "",
+      "status": "",
+      "berth": "",
+      "reference": "BG20250029"
+    },
+    {
+      "vessel_name": "BULK MANARA",
+      "port_name": "BUNBURY",
+      "commodity": "WHEAT",
+      "tonnage": "50000 tonnes",
+      "eta": "20/09/2025 9:00:00 AM",
+      "etd": "30/09/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "LOADING",
+      "berth": "",
+      "reference": "BG20250030"
+    },
+    {
+      "vessel_name": "NORDSCHELDE",
+      "port_name": "BUNBURY",
+      "commodity": "CANOLA",
+      "tonnage": "30000 tonnes",
+      "eta": "05/10/2025 9:00:00 AM",
+      "etd": "15/10/2025 7:00:00 PM",
+      "exporter": "BUNGE",
+      "agent": "",
+      "status": "",
+      "berth": "",
+      "reference": "BG20250031"
+    }
+  ],
+  "final_result": {},
+  "processing_status": "success",
+  "entries_extracted": 7
+}

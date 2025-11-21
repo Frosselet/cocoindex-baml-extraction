@@ -1,0 +1,30 @@
+{
+  "processing_summary": {
+    "total_files": 3,
+    "processing_time_seconds": 173.64,
+    "architecture": "step_function_pipeline"
+  },
+  "results": [
+    {
+      "file": "/Volumes/WD Green/dev/git/cocoindex/inputs/CBH Shipping Stem 26092025.pdf",
+      "status": "success",
+      "entries_extracted": 33,
+      "flow_id": "usecase1_001",
+      "output_file": "outputs/step_function_results/CBH Shipping Stem 26092025_step_result.json"
+    },
+    {
+      "file": "/Volumes/WD Green/dev/git/cocoindex/inputs/Shipping-Stem-2025-09-30.pdf",
+      "status": "success",
+      "entries_extracted": 30,
+      "flow_id": "usecase1_002",
+      "output_file": "outputs/step_function_results/Shipping-Stem-2025-09-30_step_result.json"
+    },
+    {
+      "file": "/Volumes/WD Green/dev/git/cocoindex/inputs/shipping-stem-2025-11-13.pdf",
+      "status": "no_data_extracted",
+      "entries_extracted": 0,
+      "flow_id": "usecase1_003",
+      "output_file": "outputs/step_function_results/shipping-stem-2025-11-13_step_result.json"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ from .globals import DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIM
 class TypeBuilder(type_builder.TypeBuilder):
     def __init__(self):
         super().__init__(classes=set(
-          ["ShippingStemDocument","ShippingStemEntry","TableOrientation",]
+          ["DynamicDataEntry","DynamicDocument","ShippingStemDocument","ShippingStemEntry","TableOrientation",]
         ), enums=set(
           []
         ), runtime=DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME)
@@ -31,8 +31,16 @@ class TypeBuilder(type_builder.TypeBuilder):
 
 
     # #########################################################################
-    # Generated classes 3
+    # Generated classes 5
     # #########################################################################
+
+    @property
+    def DynamicDataEntry(self) -> "DynamicDataEntryViewer":
+        return DynamicDataEntryViewer(self)
+
+    @property
+    def DynamicDocument(self) -> "DynamicDocumentViewer":
+        return DynamicDocumentViewer(self)
 
     @property
     def ShippingStemDocument(self) -> "ShippingStemDocumentViewer":
@@ -54,8 +62,102 @@ class TypeBuilder(type_builder.TypeBuilder):
 
 
 # #########################################################################
-# Generated classes 3
+# Generated classes 5
 # #########################################################################
+
+class DynamicDataEntryAst:
+    def __init__(self, tb: type_builder.TypeBuilder):
+        _tb = tb._tb # type: ignore (we know how to use this private attribute)
+        self._bldr = _tb.class_("DynamicDataEntry")
+        self._properties: typing.Set[str] = set([  "data_fields",  ])
+        self._props = DynamicDataEntryProperties(self._bldr, self._properties)
+
+    def type(self) -> baml_py.FieldType:
+        return self._bldr.field()
+
+    @property
+    def props(self) -> "DynamicDataEntryProperties":
+        return self._props
+
+
+class DynamicDataEntryViewer(DynamicDataEntryAst):
+    def __init__(self, tb: type_builder.TypeBuilder):
+        super().__init__(tb)
+
+    
+    def list_properties(self) -> typing.List[typing.Tuple[str, type_builder.ClassPropertyViewer]]:
+        return [(name, type_builder.ClassPropertyViewer(self._bldr.property(name))) for name in self._properties]
+    
+
+
+class DynamicDataEntryProperties:
+    def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
+        self.__bldr = bldr
+        self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
+
+    
+    
+    @property
+    def data_fields(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("data_fields"))
+    
+    
+
+
+class DynamicDocumentAst:
+    def __init__(self, tb: type_builder.TypeBuilder):
+        _tb = tb._tb # type: ignore (we know how to use this private attribute)
+        self._bldr = _tb.class_("DynamicDocument")
+        self._properties: typing.Set[str] = set([  "document_title",  "document_source",  "total_entries",  "column_specifications",  "data_entries",  ])
+        self._props = DynamicDocumentProperties(self._bldr, self._properties)
+
+    def type(self) -> baml_py.FieldType:
+        return self._bldr.field()
+
+    @property
+    def props(self) -> "DynamicDocumentProperties":
+        return self._props
+
+
+class DynamicDocumentViewer(DynamicDocumentAst):
+    def __init__(self, tb: type_builder.TypeBuilder):
+        super().__init__(tb)
+
+    
+    def list_properties(self) -> typing.List[typing.Tuple[str, type_builder.ClassPropertyViewer]]:
+        return [(name, type_builder.ClassPropertyViewer(self._bldr.property(name))) for name in self._properties]
+    
+
+
+class DynamicDocumentProperties:
+    def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
+        self.__bldr = bldr
+        self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
+
+    
+    
+    @property
+    def document_title(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("document_title"))
+    
+    @property
+    def document_source(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("document_source"))
+    
+    @property
+    def total_entries(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("total_entries"))
+    
+    @property
+    def column_specifications(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("column_specifications"))
+    
+    @property
+    def data_entries(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("data_entries"))
+    
+    
+
 
 class ShippingStemDocumentAst:
     def __init__(self, tb: type_builder.TypeBuilder):

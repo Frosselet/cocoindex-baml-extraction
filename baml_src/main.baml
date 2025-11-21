@@ -3,7 +3,7 @@
 generator PythonPydantic {
     output_type python/pydantic
     output_dir "../"
-    version "0.211.1"
+    version "0.206.1"
 }
 
 client OpenAI {
@@ -139,6 +139,57 @@ function ExtractShippingData(
     - If a field is not found, use an empty string ""
 
     Return the complete document structure with all entries.
+
+    {{ ctx.output_format }}
+    "#
+}
+
+// Dynamic data structure for user-specified columns
+class DynamicDataEntry {
+    data_fields map<string, string>  // Key-value pairs for any user-specified columns
+}
+
+class DynamicDocument {
+    document_title string
+    document_source string
+    total_entries int
+    column_specifications string  // Description of what columns were requested
+    data_entries DynamicDataEntry[]
+}
+
+// Function to extract data using user-specified column definitions
+function ExtractDynamicData(
+    document_text: string,
+    column_specifications: string,
+    document_title: string?
+) -> DynamicDocument {
+    client OpenAI
+
+    prompt #"
+    You are an expert at extracting structured data from documents according to user specifications.
+
+    COLUMN SPECIFICATIONS:
+    The user has requested the following columns to be extracted:
+    {{ column_specifications }}
+
+    DOCUMENT TO ANALYZE:
+    {{ document_text }}
+
+    EXTRACTION INSTRUCTIONS:
+    1. Find ALL records/entries in the document that match the requested column structure
+    2. For each record, extract the data according to the column specifications
+    3. If a column is not found for a specific record, use an empty string ""
+    4. Be consistent with data formats (dates, numbers, text)
+    5. Extract every available record - don't miss any entries
+
+    IMPORTANT NOTES:
+    - Look for tabular data, lists, or structured information
+    - Each record should be one complete entity (e.g., one shipment, one transaction, one entry)
+    - Pay attention to table orientation (rows vs columns) and extract accordingly
+    - Include ALL entries found in the document
+    - Use the exact column names specified by the user as keys in data_fields
+
+    Document Title: {{ document_title or "Unknown Document" }}
 
     {{ ctx.output_format }}
     "#

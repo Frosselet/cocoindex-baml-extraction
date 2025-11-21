@@ -1,0 +1,100 @@
+{
+  "test_run_info": {
+    "timestamp": "2025-11-21T12:39:07.087538",
+    "test_directory": "outputs/test_runs/2025-11-21_12-36-03_async_test",
+    "test_type": "async_concurrent",
+    "total_pdfs": 8,
+    "total_processed": 8,
+    "total_processing_time": 183.72332837502472
+  },
+  "results_summary": {
+    "successful": 8,
+    "failed": 0,
+    "total_entries_extracted": 263,
+    "average_processing_time": 44.033732989715645,
+    "fastest_processing_time": 5.762836583890021,
+    "slowest_processing_time": 126.98333191708662
+  },
+  "individual_results": [
+    {
+      "pdf_name": "2857439.pdf",
+      "pdf_size_bytes": 59891,
+      "status": "success",
+      "entries_extracted": 11,
+      "processing_status": "success",
+      "processing_time": 21.686105124885216,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/2857439_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/2857439.md"
+    },
+    {
+      "pdf_name": "Bunge_loadingstatement_2025-09-25.pdf",
+      "pdf_size_bytes": 69334,
+      "status": "success",
+      "entries_extracted": 7,
+      "processing_status": "success",
+      "processing_time": 18.647658458910882,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/Bunge_loadingstatement_2025-09-25_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/Bunge_loadingstatement_2025-09-25.md"
+    },
+    {
+      "pdf_name": "CBH Shipping Stem 26092025.pdf",
+      "pdf_size_bytes": 204467,
+      "status": "success",
+      "entries_extracted": 33,
+      "processing_status": "success",
+      "processing_time": 49.29703054111451,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/CBH Shipping Stem 26092025_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/CBH Shipping Stem 26092025.md"
+    },
+    {
+      "pdf_name": "Loading-Statement-for-Web-Portal-20250923.pdf",
+      "pdf_size_bytes": 114675,
+      "status": "success",
+      "entries_extracted": 0,
+      "processing_status": "no_data_extracted",
+      "processing_time": 5.762836583890021,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/Loading-Statement-for-Web-Portal-20250923_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/Loading-Statement-for-Web-Portal-20250923.md"
+    },
+    {
+      "pdf_name": "Shipping-Stem-2025-09-30.pdf",
+      "pdf_size_bytes": 472608,
+      "status": "success",
+      "entries_extracted": 129,
+      "processing_status": "success",
+      "processing_time": 126.98333191708662,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/Shipping-Stem-2025-09-30_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/Shipping-Stem-2025-09-30.md"
+    },
+    {
+      "pdf_name": "document (1).pdf",
+      "pdf_size_bytes": 62504,
+      "status": "success",
+      "entries_extracted": 12,
+      "processing_status": "success",
+      "processing_time": 42.641583582852036,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/document (1)_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/document (1).md"
+    },
+    {
+      "pdf_name": "shipping-stem-2025-11-13.pdf",
+      "pdf_size_bytes": 516263,
+      "status": "success",
+      "entries_extracted": 62,
+      "processing_status": "success",
+      "processing_time": 73.05024891719222,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/shipping-stem-2025-11-13_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/shipping-stem-2025-11-13.md"
+    },
+    {
+      "pdf_name": "shipping_stem-accc-30092025-1.pdf",
+      "pdf_size_bytes": 135964,
+      "status": "success",
+      "entries_extracted": 9,
+      "processing_status": "success",
+      "processing_time": 14.20106879179366,
+      "json_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/json_results/shipping_stem-accc-30092025-1_result.json",
+      "markdown_file": "outputs/test_runs/2025-11-21_12-36-03_async_test/markdown_output/shipping_stem-accc-30092025-1.md"
+    }
+  ]
+}
