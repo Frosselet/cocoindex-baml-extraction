@@ -105,6 +105,20 @@ class BamlSyncClient:
                 "document_text": document_text,"filename": filename,
             })
             return typing.cast(types.TableOrientation, result.cast_to(types, types, stream_types, False, __runtime__))
+    def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> types.ShippingStemDocument:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            stream = self.stream.ExtractShippingData(document_text=document_text,document_title=document_title,table_orientation=table_orientation,
+                baml_options=baml_options)
+            return stream.get_final_response()
+        else:
+            # Original non-streaming code
+            result = self.__options.merge_options(baml_options).call_function_sync(function_name="ExtractShippingData", args={
+                "document_text": document_text,"document_title": document_title,"table_orientation": table_orientation,
+            })
+            return typing.cast(types.ShippingStemDocument, result.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -126,6 +140,18 @@ class BamlStreamClient:
           lambda x: typing.cast(types.TableOrientation, x.cast_to(types, types, stream_types, False, __runtime__)),
           ctx,
         )
+    def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlSyncStream[stream_types.ShippingStemDocument, types.ShippingStemDocument]:
+        ctx, result = self.__options.merge_options(baml_options).create_sync_stream(function_name="ExtractShippingData", args={
+            "document_text": document_text,"document_title": document_title,"table_orientation": table_orientation,
+        })
+        return baml_py.BamlSyncStream[stream_types.ShippingStemDocument, types.ShippingStemDocument](
+          result,
+          lambda x: typing.cast(stream_types.ShippingStemDocument, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.ShippingStemDocument, x.cast_to(types, types, stream_types, False, __runtime__)),
+          ctx,
+        )
     
 
 class BamlHttpRequestClient:
@@ -141,6 +167,13 @@ class BamlHttpRequestClient:
             "document_text": document_text,"filename": filename,
         }, mode="request")
         return result
+    def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        result = self.__options.merge_options(baml_options).create_http_request_sync(function_name="ExtractShippingData", args={
+            "document_text": document_text,"document_title": document_title,"table_orientation": table_orientation,
+        }, mode="request")
+        return result
     
 
 class BamlHttpStreamRequestClient:
@@ -154,6 +187,13 @@ class BamlHttpStreamRequestClient:
     ) -> baml_py.baml_py.HTTPRequest:
         result = self.__options.merge_options(baml_options).create_http_request_sync(function_name="DetectTableOrientation", args={
             "document_text": document_text,"filename": filename,
+        }, mode="stream")
+        return result
+    def ExtractShippingData(self, document_text: str,document_title: typing.Optional[str] = None,table_orientation: typing.Optional[str] = None,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        result = self.__options.merge_options(baml_options).create_http_request_sync(function_name="ExtractShippingData", args={
+            "document_text": document_text,"document_title": document_title,"table_orientation": table_orientation,
         }, mode="stream")
         return result
     

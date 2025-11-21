@@ -23,8 +23,28 @@ class StreamState(BaseModel, typing.Generic[StreamStateValueT]):
     value: StreamStateValueT
     state: typing_extensions.Literal["Pending", "Incomplete", "Complete"]
 # #########################################################################
-# Generated classes (1)
+# Generated classes (3)
 # #########################################################################
+
+class ShippingStemDocument(BaseModel):
+    document_title: typing.Optional[str] = None
+    stem_period: typing.Optional[str] = None
+    port_authority: typing.Optional[str] = None
+    total_entries: typing.Optional[int] = None
+    stem_entries: typing.List["ShippingStemEntry"]
+
+class ShippingStemEntry(BaseModel):
+    vessel_name: typing.Optional[str] = None
+    port_name: typing.Optional[str] = None
+    commodity: typing.Optional[str] = None
+    tonnage: typing.Optional[str] = None
+    eta: typing.Optional[str] = None
+    etd: typing.Optional[str] = None
+    exporter: typing.Optional[str] = None
+    agent: typing.Optional[str] = None
+    status: typing.Optional[str] = None
+    berth: typing.Optional[str] = None
+    reference: typing.Optional[str] = None
 
 class TableOrientation(BaseModel):
     orientation: typing.Optional[str] = None

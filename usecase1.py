@@ -1,262 +1,142 @@
-#!/usr/bin/env python3
 """
-Use Case 1: Complete ETL Pipeline for Document Extraction
-
-Pipeline: prepare() -> fetch() -> transform() -> save()
-Each function enriches the context dict (ctx) and passes it forward.
+New usecase1.py using the step function architecture.
+This replaces the old monolithic approach with the modular pipeline.
 """
-
-import json
-import os
+import sys
+import time
 from pathlib import Path
-from typing import Dict, Any, List
-from datetime import datetime
 
-from document_extraction_service import extract_structured_data_service, ExtractionConfig
+# Add src to Python path for imports
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
+from src.pipeline.document_pipeline import process_multiple_documents
+from src.utils import setup_pipeline_logging, create_output_path, save_json_safely
 
-def prepare() -> Dict[str, Any]:
-    """
-    Prepare function - populate context with schema and PDF paths
+def main():
+    """Main function using the new step function architecture."""
 
-    Returns:
-        ctx: Context dict with schema and paths
-    """
-    print("🔧 PREPARE: Setting up extraction context")
+    # Setup logging
+    logger = setup_pipeline_logging("INFO", "logs/pipeline.log")
+    logger.info("Starting document processing with new step function architecture")
 
-    # Document-centric extraction schema - extracts all relevant shipping data from each document
-    schema = [
-        {
-            "schema_name": "shipping_data",
-            "fields": [
-                {"VESSEL_NAME": "str"},
-                {"PORT_NAME": "str"},
-                {"COMMODITY": "str"},
-                {"TONNAGE": "str"},
-                {"ETA": "str"},
-                {"ETD": "str"},
-                {"EXPORTER": "str"},
-                {"AGENT": "str"},
-                {"LOADING_STATUS": "str"},
-                {"BERTH": "str"},
-                {"REFERENCE_NUMBER": "str"},
-                {"NOMINATION_DATE": "str"},
-                {"LOADING_COMPLETION_DATE": "str"}
-            ],
-            "instruction": "Extract ALL shipping operations from this document. Include vessel names, port names, commodity types, tonnage, ETA, ETD, exporters, agents, loading status, berths, reference numbers, nomination dates, and loading completion dates for every vessel operation found."
-        }
+    # Define input files (using organized inputs directory)
+    pdf_files = [
+        "/Volumes/WD Green/dev/git/cocoindex/inputs/CBH Shipping Stem 26092025.pdf",
+        "/Volumes/WD Green/dev/git/cocoindex/inputs/Shipping-Stem-2025-09-30.pdf",
+        "/Volumes/WD Green/dev/git/cocoindex/inputs/shipping-stem-2025-11-13.pdf"
     ]
 
-    # Use original PDF files for spatial-aware extraction testing
-    pdf_paths = [
-        "/Volumes/WD Green/dev/git/cocoindex/pdf_files/2857439.pdf",
-        "/Volumes/WD Green/dev/git/cocoindex/pdf_files/Bunge_loadingstatement_2025-09-25.pdf",
-        "/Volumes/WD Green/dev/git/cocoindex/pdf_files/CBH Shipping Stem 26092025.pdf",
-        "/Volumes/WD Green/dev/git/cocoindex/pdf_files/document (1).pdf"
-    ]
+    # Verify files exist
+    existing_files = []
+    for pdf_file in pdf_files:
+        if Path(pdf_file).exists():
+            existing_files.append(pdf_file)
+            logger.info(f"Found input file: {pdf_file}")
+        else:
+            logger.warning(f"File not found: {pdf_file}")
 
-    # Filter to only existing files
-    existing_paths = [path for path in pdf_paths if Path(path).exists()]
+    if not existing_files:
+        logger.error("No input files found. Exiting.")
+        return
 
-    ctx = {
-        'schema': schema,
-        'paths': existing_paths,
-        'timestamp': datetime.now().isoformat(),
-        'document_type': 'shipping_manifest'
-    }
+    logger.info(f"Processing {len(existing_files)} PDF files using step function pipeline")
 
-    print(f"   ✅ Schema: {len(schema)} extraction schema defined (document-centric shipping data)")
-    print(f"   ✅ Paths: {len(existing_paths)} PDF files found")
-    print(f"   ✅ Context initialized")
-
-    return ctx
-
-
-def fetch(ctx: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Fetch function - load PDFs into memory from paths
-
-    Args:
-        ctx: Context dict with paths
-
-    Returns:
-        ctx: Enriched context with pdf_files in memory
-    """
-    print("\n📥 FETCH: Loading PDFs into memory")
-
-    pdf_files = []
-    loaded_files = []
-
-    for path in ctx['paths']:
-        try:
-            # Read PDF files as binary data
-            with open(path, 'rb') as f:
-                pdf_bytes = f.read()
-                pdf_files.append(pdf_bytes)
-                loaded_files.append(Path(path).name)
-                print(f"   ✅ Loaded: {Path(path).name} ({len(pdf_bytes)} bytes)")
-
-        except Exception as e:
-            print(f"   ❌ Failed to load {path}: {e}")
-
-    # Enrich context
-    ctx['pdf_files'] = pdf_files
-    ctx['loaded_files'] = loaded_files
-    ctx['files_loaded'] = len(pdf_files)
-
-    print(f"   📊 Total files loaded: {len(pdf_files)}")
-
-    return ctx
-
-
-def transform(ctx: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Transform function - run extraction service pipeline
-
-    Args:
-        ctx: Context dict with schema and pdf_files
-
-    Returns:
-        ctx: Enriched context with output results
-    """
-    print("\n🔄 TRANSFORM: Running extraction pipeline")
-
-    # Configure extraction
-    extraction_config = ExtractionConfig(
-        models=[
-            {"name": "gpt-4o", "retries": 2, "timeout": 60},
-            {"name": "gpt-3.5-turbo", "retries": 1, "timeout": 45}
-        ]
-    )
-
-    print(f"   🎯 Processing {ctx['files_loaded']} files with {len(ctx['schema'])} schema (document-centric approach)")
+    # Process documents using the new pipeline
+    start_time = time.time()
 
     try:
-        # Run the extraction service
-        output = extract_structured_data_service(
-            pdf_files=ctx['pdf_files'],
-            data_schemas=ctx['schema'],
-            document_type=ctx['document_type'],
-            extraction_config=extraction_config,
-            filenames=ctx['loaded_files']
-        )
+        # Process all documents
+        results = process_multiple_documents(existing_files, "usecase1")
 
-        # Enrich context
-        ctx['output'] = output
-        ctx['extraction_success'] = True
+        processing_time = time.time() - start_time
+        logger.info(f"Pipeline processing completed in {processing_time:.2f} seconds")
 
-        # Log summary for document-based structure
-        documents = output.get('documents', [])
-        total_docs = len(documents)
-        print(f"   ✅ Extraction completed successfully")
-        print(f"   📊 Total documents processed: {total_docs}")
-
-        # Count successful extractions for document-centric approach
-        successful_docs = 0
-        for doc in documents:
-            # Check if document has meaningful extraction data and no errors
-            has_data = False
-            for schema_config in ctx['schema']:
-                schema_key = schema_config['schema_name']
-                if (schema_key in doc and
-                    doc[schema_key] and
-                    len(str(doc[schema_key])) > 10):  # Basic check for meaningful content
-                    has_data = True
-                    break
-
-            if has_data and 'error' not in doc.get('document_metadata', {}):
-                successful_docs += 1
-
-        print(f"   📋 Shipping data extraction: {successful_docs}/{total_docs} documents processed successfully")
-
-        # Show breakdown by document
-        for i, doc in enumerate(documents[:3], 1):  # Show first 3 for brevity
-            filename = doc.get('document_metadata', {}).get('filename', f'Document {i}')
-            if isinstance(filename, dict):
-                filename = filename.get('filename', f'Document {i}')
-            status = "✅ Success" if any(doc.get(s['schema_name']) for s in ctx['schema']) else "❌ Failed"
-            print(f"      📄 {filename}: {status}")
-
-    except Exception as e:
-        print(f"   ❌ Extraction failed: {e}")
-        ctx['output'] = {"error": str(e)}
-        ctx['extraction_success'] = False
-
-    return ctx
-
-
-def save(ctx: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Save function - write results to JSON file
-
-    Args:
-        ctx: Context dict with output
-
-    Returns:
-        ctx: Enriched context with save information
-    """
-    print("\n💾 SAVE: Writing results to JSON file")
-
-    # Generate output filename
-    timestamp = ctx['timestamp'].replace(':', '-').replace('.', '-')
-    output_filename = f"extraction_results_{timestamp}.json"
-    output_path = Path(output_filename)
-
-    try:
-        # Prepare complete results
-        complete_output = {
-            'metadata': {
-                'processing_timestamp': ctx['timestamp'],
-                'document_type': ctx['document_type'],
-                'files_processed': ctx.get('files_loaded', 0),
-                'extraction_success': ctx.get('extraction_success', False),
-                'loaded_files': ctx.get('loaded_files', [])
+        # Save individual results and compile summary
+        summary = {
+            "processing_summary": {
+                "total_files": len(existing_files),
+                "processing_time_seconds": round(processing_time, 2),
+                "architecture": "step_function_pipeline"
             },
-            'results': ctx['output']
+            "results": []
         }
 
-        # Write to JSON file
-        with open(output_path, 'w', encoding='utf-8') as f:
-            json.dump(complete_output, f, indent=2, ensure_ascii=False)
+        output_dir = "outputs/step_function_results"
 
-        # Enrich context
-        ctx['output_file'] = str(output_path.absolute())
-        ctx['file_size'] = output_path.stat().st_size
+        for i, result in enumerate(results):
+            # Save individual result
+            output_file = create_output_path(
+                existing_files[i],
+                output_dir,
+                "step_result"
+            )
 
-        print(f"   ✅ Results saved to: {output_path}")
-        print(f"   📊 File size: {ctx['file_size']:,} bytes")
+            if save_json_safely(result, output_file):
+                logger.info(f"Saved result: {output_file}")
+            else:
+                logger.error(f"Failed to save result: {output_file}")
+
+            # Add to summary
+            summary["results"].append({
+                "file": existing_files[i],
+                "status": result.get("processing_status", "unknown"),
+                "entries_extracted": result.get("entries_extracted", 0),
+                "flow_id": result.get("flow_id", "unknown"),
+                "output_file": output_file
+            })
+
+        # Save summary
+        summary_file = create_output_path("summary", output_dir, "step_pipeline", ".json")
+        if save_json_safely(summary, summary_file):
+            logger.info(f"Processing summary saved: {summary_file}")
+
+        # Print results summary
+        print("\n" + "="*80)
+        print("STEP FUNCTION PIPELINE PROCESSING RESULTS")
+        print("="*80)
+        print(f"Total files processed: {summary['processing_summary']['total_files']}")
+        print(f"Total processing time: {summary['processing_summary']['processing_time_seconds']} seconds")
+        print(f"Architecture: {summary['processing_summary']['architecture']}")
+        print("\nPer-file results:")
+        print("-" * 80)
+
+        total_entries = 0
+        for result_summary in summary["results"]:
+            filename = Path(result_summary["file"]).name
+            status = result_summary["status"]
+            entries = result_summary["entries_extracted"]
+            flow_id = result_summary["flow_id"]
+
+            print(f"File: {filename}")
+            print(f"  Status: {status}")
+            print(f"  Entries extracted: {entries}")
+            print(f"  Flow ID: {flow_id}")
+            print(f"  Output: {result_summary['output_file']}")
+            print()
+
+            total_entries += entries
+
+        print("-" * 80)
+        print(f"TOTAL ENTRIES EXTRACTED: {total_entries}")
+        print("="*80)
+
+        # Final validation
+        success_count = sum(1 for r in summary["results"] if r["status"] == "success")
+        if success_count == 0:
+            logger.error("NO SUCCESSFUL EXTRACTIONS - PIPELINE NEEDS INVESTIGATION")
+            print("\n⚠️  WARNING: No documents were successfully processed!")
+            print("   This indicates the new pipeline architecture may have issues.")
+        elif success_count < len(existing_files):
+            logger.warning(f"PARTIAL SUCCESS - {success_count}/{len(existing_files)} files processed")
+            print(f"\n⚠️  PARTIAL SUCCESS: {success_count}/{len(existing_files)} files processed successfully")
+        else:
+            logger.info("ALL FILES PROCESSED SUCCESSFULLY")
+            print("\n✅ SUCCESS: All files processed successfully with step function architecture")
 
     except Exception as e:
-        print(f"   ❌ Failed to save results: {e}")
-        ctx['save_error'] = str(e)
-
-    return ctx
-
-
-def run_pipeline():
-    """
-    Run the complete ETL pipeline: prepare -> fetch -> transform -> save
-    """
-    print("🚀 Starting Document Extraction ETL Pipeline")
-    print("=" * 60)
-
-    # ETL Pipeline
-    try:
-        ctx = prepare()
-        ctx = fetch(ctx)
-        ctx = transform(ctx)
-        ctx = save(ctx)
-
-        print("\n" + "=" * 60)
-        print("✅ ETL Pipeline completed successfully!")
-        print(f"📄 Output file: {ctx.get('output_file', 'Not saved')}")
-
-        return ctx
-
-    except Exception as e:
-        print(f"\n❌ Pipeline failed: {e}")
-        return {"pipeline_error": str(e)}
-
+        logger.error(f"Pipeline processing failed: {e}")
+        print(f"\n❌ PIPELINE FAILED: {e}")
+        raise
 
 if __name__ == "__main__":
-    final_ctx = run_pipeline()
+    main()

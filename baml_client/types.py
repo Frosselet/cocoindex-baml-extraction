@@ -41,8 +41,28 @@ def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
 # #########################################################################
 
 # #########################################################################
-# Generated classes (1)
+# Generated classes (3)
 # #########################################################################
+
+class ShippingStemDocument(BaseModel):
+    document_title: str
+    stem_period: str
+    port_authority: str
+    total_entries: int
+    stem_entries: typing.List["ShippingStemEntry"]
+
+class ShippingStemEntry(BaseModel):
+    vessel_name: str
+    port_name: str
+    commodity: str
+    tonnage: str
+    eta: str
+    etd: str
+    exporter: str
+    agent: str
+    status: str
+    berth: str
+    reference: str
 
 class TableOrientation(BaseModel):
     orientation: str

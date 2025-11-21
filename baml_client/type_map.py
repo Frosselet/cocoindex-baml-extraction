@@ -16,6 +16,12 @@ from . import stream_types
 
 type_map = {
 
+    "types.ShippingStemDocument": types.ShippingStemDocument,
+    "stream_types.ShippingStemDocument": stream_types.ShippingStemDocument,
+
+    "types.ShippingStemEntry": types.ShippingStemEntry,
+    "stream_types.ShippingStemEntry": stream_types.ShippingStemEntry,
+
     "types.TableOrientation": types.TableOrientation,
     "stream_types.TableOrientation": stream_types.TableOrientation,
 

@@ -22,6 +22,29 @@ class TableOrientation {
     detected_patterns string[]  // Specific patterns found
 }
 
+// Shipping data extraction structures
+class ShippingStemEntry {
+    vessel_name string
+    port_name string
+    commodity string
+    tonnage string
+    eta string  // Estimated Time of Arrival
+    etd string  // Estimated Time of Departure
+    exporter string
+    agent string
+    status string
+    berth string
+    reference string
+}
+
+class ShippingStemDocument {
+    document_title string
+    stem_period string  // Date range or period this stem covers
+    port_authority string  // CBH, Bunge, GCOP, etc.
+    total_entries int
+    stem_entries ShippingStemEntry[]
+}
+
 // Function to detect document table orientation
 function DetectTableOrientation(
     document_text: string,
@@ -65,6 +88,57 @@ function DetectTableOrientation(
     - 0.0: No clear evidence, completely ambiguous
 
     Provide your analysis with specific reasoning about the patterns you observed.
+
+    {{ ctx.output_format }}
+    "#
+}
+
+// Function to extract shipping manifest data using structured schema
+function ExtractShippingData(
+    document_text: string,
+    document_title: string?,
+    table_orientation: string?
+) -> ShippingStemDocument {
+    client OpenAI
+
+    prompt #"
+    You are an expert at extracting structured shipping manifest data from documents.
+
+    Document Title: {{ document_title or "Unknown" }}
+    Table Orientation: {{ table_orientation or "auto-detect" }}
+
+    Document Text:
+    {{ document_text }}
+
+    EXTRACTION INSTRUCTIONS:
+    Extract all shipping/vessel entries from this document. For each vessel/cargo operation, extract:
+
+    - vessel_name: Name of the ship/vessel
+    - port_name: Port where operation occurs
+    - commodity: Type of cargo (wheat, barley, canola, etc.)
+    - tonnage: Weight/quantity of cargo (include units)
+    - eta: Estimated Time of Arrival (date/time)
+    - etd: Estimated Time of Departure (date/time)
+    - exporter: Company exporting the cargo
+    - agent: Shipping agent or representative
+    - status: Current status (loading, completed, scheduled, etc.)
+    - berth: Berth number or location at port
+    - reference: Any reference number or identifier
+
+    DOCUMENT METADATA:
+    - document_title: Extract or use the provided title
+    - stem_period: Date range this document covers
+    - port_authority: Organization that issued this document (CBH, Bunge, etc.)
+    - total_entries: Count of vessel entries found
+
+    IMPORTANT NOTES:
+    - If table orientation is "columns", each line contains data for multiple vessels side-by-side
+    - If table orientation is "rows", each line represents one complete vessel entry
+    - Extract ALL entries, even if some fields are missing or empty
+    - Use consistent date formats and preserve all available information
+    - If a field is not found, use an empty string ""
+
+    Return the complete document structure with all entries.
 
     {{ ctx.output_format }}
     "#
