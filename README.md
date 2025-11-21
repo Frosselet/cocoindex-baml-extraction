@@ -35,21 +35,46 @@ graph TD
 
 ## 🚀 Quick Start
 
-### 1. Installation
+### 1. Database Setup (PostgreSQL + pgvector)
+
+**Option A: Docker (Recommended)**
+```bash
+# Start PostgreSQL with pgvector extension
+docker-compose up -d
+
+# Verify database is running
+docker ps | grep cocoindex-postgres
+
+# Check pgvector extension is enabled
+docker exec cocoindex-postgres psql -U cocoindex -d cocoindex -c "SELECT extname FROM pg_extension WHERE extname = 'vector';"
+```
+
+**Option B: Manual PostgreSQL Setup**
+```bash
+# Install PostgreSQL with pgvector extension
+# Then create database:
+createdb -U postgres cocoindex
+psql -U postgres -d cocoindex -c "CREATE USER cocoindex WITH PASSWORD 'cocoindex';"
+psql -U postgres -d cocoindex -c "GRANT ALL PRIVILEGES ON DATABASE cocoindex TO cocoindex;"
+psql -U cocoindex -d cocoindex -c "CREATE EXTENSION IF NOT EXISTS vector;"
+```
+
+### 2. Application Setup
 
 ```bash
-# Install dependencies
+# Install Python dependencies
 pip install -r requirements.txt
 
-# Setup environment
-echo "OPENAI_API_KEY=your_openai_key_here" > .env
-echo "COCOINDEX_DATABASE_URL=postgresql://user:pass@localhost:5432/cocoindex" >> .env
+# Setup environment variables
+cp .env.example .env
+# Edit .env file with your OpenAI API key:
+# OPENAI_API_KEY=sk-proj-your-actual-api-key-here
 
 # Generate BAML client (if needed)
 cd baml_src && baml build
 ```
 
-### 2. Run Document Extraction
+### 3. Run Document Extraction
 
 **Async Pipeline (Recommended)**:
 ```bash
@@ -66,7 +91,7 @@ python3 test_async_pdfs.py --max-pdfs 1
 python3 test_async_pdfs.py --all-pdfs
 ```
 
-### 3. View Results
+### 4. View Results
 
 Results are saved in timestamped directories:
 ```
@@ -209,7 +234,42 @@ function ExtractYourData(
 2. **Create Step Function** in `src/steps/your_extraction.py`
 3. **Add Test Script** following `test_async_pdfs.py` pattern
 
-### Debugging
+### Docker Troubleshooting
+
+**Database Connection Issues:**
+```bash
+# Check if PostgreSQL container is running
+docker ps | grep cocoindex-postgres
+
+# Check container logs
+docker logs cocoindex-postgres
+
+# Restart the database
+docker-compose down && docker-compose up -d
+
+# Test database connection
+docker exec cocoindex-postgres psql -U cocoindex -d cocoindex -c "SELECT version();"
+
+# Verify pgvector extension
+docker exec cocoindex-postgres psql -U cocoindex -d cocoindex -c "SELECT extname FROM pg_extension WHERE extname = 'vector';"
+```
+
+**Port Conflicts:**
+```bash
+# If port 5432 is already in use, modify docker-compose.yml:
+# ports:
+#   - "5433:5432"  # Change host port
+#
+# Then update .env:
+# COCOINDEX_DATABASE_URL=postgresql://cocoindex:cocoindex@localhost:5433/cocoindex
+```
+
+**Docker Installation:**
+- **macOS**: Install [Docker Desktop](https://docs.docker.com/desktop/install/mac-install/)
+- **Linux**: Install [Docker Engine](https://docs.docker.com/engine/install/)
+- **Windows**: Install [Docker Desktop](https://docs.docker.com/desktop/install/windows-install/)
+
+### Application Debugging
 
 - **BAML Logs**: Check console output for extraction details
 - **Processing Logs**: `outputs/test_runs/.../logs/`
